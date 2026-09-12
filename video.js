@@ -8,7 +8,7 @@ const videos = [
     type: "short" // A7X - Seize the Day
   },
   {
-    id: kvzGww_DpeA,
+    id: "kvzGww_DpeA",
     type: "short" // A7X - Beast and the Harlot
   }
   
