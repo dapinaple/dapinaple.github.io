@@ -4,25 +4,41 @@
   <link rel="icon" type="image/x-icon" href="favicon.ico?">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#14120f" />
+  <meta name="description" content="Esteban Schmitt — computer science student working across AI, audio/signal processing, and creative technology." />
+  <meta property="og:title" content="Esteban Schmitt" />
+  <meta property="og:description" content="Computer science student working across AI, audio/signal processing, and creative technology." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dapinaple.github.io/" />
+  <link rel="canonical" href="https://dapinaple.github.io/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <title>Esteban Schmitt</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header>
-    <h1>Esteban Schmitt</h1>
+    <h1><a href="index.html">Esteban Schmitt</a></h1>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
     <nav>
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
       <a href="guitar.html">Guitar</a>
+      <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main>
     <section id="hero">
-      <h2>Welcome :D</h2>
-      <p>I'm Esteban, a computer science student interested in AI, Audio/signal processing, and creative technology. Here is where I'll post projects I've done and am currently working on!</p>
-      <a href="#projects" class="button">See my work</a>
+      <canvas id="hero-wave" aria-hidden="true"></canvas>
+      <div class="hero-content">
+        <h2>Welcome :D</h2>
+        <p>I'm Esteban, a computer science student interested in AI, Audio/signal processing, and creative technology. Here is where I'll post projects I've done and am currently working on!</p>
+        <a href="#projects" class="button">See my work</a>
+      </div>
     </section>
 
     <section id="about">
@@ -35,14 +51,60 @@
 
     <section id="projects">
       <h2>Projects</h2>
-      <div class="project-grid">
+      <div class="project-list">
         <div class="project">
-          <h3>Chord Recognition Neural Network</h3>
-          <p>I created a neural network based off a previous research paper to classify guitar chords based on the audio input. In the future I seek to train on even more classes to get a more robust model.</p>
+          <h3>Circuit-to-Plugin Pedal Modeler</h3>
+          <p>WIP: Building a plugin that takes a circuit diagram of an analog guitar pedal, converts it into a netlist, and resolves it using Wave Digital Filters or nodal analysis — then dynamically generates the plugin's audio engine and UI straight from that circuit. Still in progress!</p>
+          <div class="tag-row">
+            <span class="tag">wave digital filters</span>
+            <span class="tag">nodal analysis</span>
+            <span class="tag">JUCE</span>
+            <span class="tag">C++</span>
+            <span class="tag">work in progress</span>
+          </div>
         </div>
         <div class="project">
-          <h3>Audio VST3 Plugin</h3>
-          <p>WIP: Currently developing an audio plugin using JUCE framework. Stay tuned for updates on this project!</p>
+          <h3>GPU-Accelerated Neural Amp Modeler Plugin</h3>
+          <p>Built a JUCE-based plugin that loads Neural Amp Modeler checkpoints and handles host synchronization and real-time inference routing. I wrote a custom GPU inference engine in C++/CUDA for a WaveNet stack — dilated convolutions, gating, head scaling, residual connections — and validated GPU vs. CPU output parity to within a 10⁻⁴ max absolute error. Batching inference across tracks let offline rendering outperform a sequential CPU baseline as track count scaled up.</p>
+          <div class="tag-row">
+            <span class="tag">CUDA</span>
+            <span class="tag">JUCE</span>
+            <span class="tag">C++</span>
+            <span class="tag">WaveNet</span>
+            <span class="tag">real-time inference</span>
+          </div>
+        </div>
+        <div class="project">
+          <h3>Chord Recognition Neural Network</h3>
+          <p>I created a recurrent neural network to classify guitar chords from raw audio, hitting 95%+ test accuracy across a 10-class dataset. I engineered a custom feature extraction pipeline using Short-Time Fourier Transforms to map raw waveforms into 12 spectral features, then optimized the architecture via hyperparameter tuning to cut model parameters by 50% while keeping performance on par with the baseline.</p>
+          <div class="tag-row">
+            <span class="tag">RNN</span>
+            <span class="tag">STFT</span>
+            <span class="tag">audio classification</span>
+            <span class="tag">PyTorch</span>
+          </div>
+          <div class="project-links">
+            <a class="project-link" href="https://github.com/dapinaple/ChordRecognitionNN">
+              <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.5c.5.1.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.6 1.03 2.69 0 3.85-2.35 4.7-4.58 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+              View code
+            </a>
+          </div>
+        </div>
+        <div class="project">
+          <h3>AI Scheduling Agent</h3>
+          <p>Part of a 6-person capstone team building a full-stack scheduling platform for distributed teams — a PostgreSQL schema and REST APIs through a React + TypeScript front end. I worked on the recommendation logic that merges busy intervals and subtracts conflicts to surface optimal meeting windows, plus an AI assistant that drafts meetings and proposes times from natural language, always confirming with the user before writing changes.</p>
+          <div class="tag-row">
+            <span class="tag">React</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">REST APIs</span>
+          </div>
+          <div class="project-links">
+            <a class="project-link" href="https://github.com/Daniel-Hogan/AI_Agents_For_Outsourcing">
+              <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.5c.5.1.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.6 1.03 2.69 0 3.85-2.35 4.7-4.58 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+              View code
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -50,11 +112,23 @@
     <section id="contact">
       <h2>Contact</h2>
       <p>You can reach me via email at <a href="mailto:estschmitt05@gmail.com">estschmitt05@gmail.com</a> or find me on <a href="https://github.com/dapinaple">GitHub</a>.</p>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:estschmitt05@gmail.com">
+          <svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/><path d="M3 6l9 7 9-7"/></svg>
+          Email
+        </a>
+        <a class="contact-link" href="https://github.com/dapinaple">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.5c.5.1.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.6 1.03 2.69 0 3.85-2.35 4.7-4.58 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+          GitHub
+        </a>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p>2025 Esteban Schmitt </p>
+    <p><span data-year>2026</span> Esteban Schmitt</p>
   </footer>
+
+  <script src="site.js"></script>
 </body>
 </html>
