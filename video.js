@@ -6,7 +6,12 @@ const videos = [
   {
     id: "wu1giNm8KW0",
     type: "short" // A7X - Seize the Day
+  },
+  {
+    id: kvzGww_DpeA,
+    type: "short" // A7X - Beast and the Harlot
   }
+  
 ];
 
 const grid = document.getElementById("videoGrid");
