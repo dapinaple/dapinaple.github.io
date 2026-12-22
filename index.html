@@ -5,9 +5,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#14120f" />
-  <meta name="description" content="Esteban Schmitt — computer science student working across AI, audio/signal processing, and creative technology." />
+  <meta name="description" content="Esteban Schmitt — Georgia Tech MS in Music Technology student building audio plugins and DSP tools: wave digital filter circuit modeling, neural amp modeling, and music information retrieval." />
   <meta property="og:title" content="Esteban (EJ) Schmitt" />
-  <meta property="og:description" content="Computer science student working across AI, audio/signal processing, and creative technology." />
+  <meta property="og:description" content="Georgia Tech MS in Music Technology student building audio plugins and DSP tools — wave digital filter circuit modeling, neural amp modeling, and music information retrieval." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dapinaple.github.io/" />
   <link rel="canonical" href="https://dapinaple.github.io/" />
@@ -36,14 +36,15 @@
       <canvas id="hero-wave" aria-hidden="true"></canvas>
       <div class="hero-content">
         <h2>Welcome :D</h2>
-        <p>I'm Esteban, a computer science student interested in AI, Audio/signal processing, and creative technology. Here is where I'll post projects I've done and am currently working on!</p>
+        <p>I'm Esteban, an MS in Music Technology student at Georgia Tech (Music Informatics group). I build audio plugins and DSP tools — mostly white-box circuit modeling and neural amp modeling. Here are projects I've done and am currently working on!</p>
         <a href="#projects" class="button">See my work</a>
+        <a href="Esteban_Schmitt_Resume.pdf" class="button">Resume (PDF)</a>
       </div>
     </section>
 
     <section id="about">
       <h2>About Me</h2>
-      <p> Hi! I'm Esteban, a student athlete at Stevens Institute of Technology. My journey began when I started playing guitar in 7th grade and I fell into a strong passion for music. This 
+      <p> Hi! I'm Esteban, an MS in Music Technology student at Georgia Tech in the Music Informatics group, and a Stevens Institute of Technology computer science grad ('26) where I played volleyball. My journey began when I started playing guitar in 7th grade and I fell into a strong passion for music. This 
         passion was followed when I took my first computer science course in high school and was immediately hooked. I've always loved to create, whether it's music or computer programs. My passion 
         to create has not gone, but instead of having to pick and choose, I want to bridge the gap between these two passions of mine. I am always open to chat so feel free to message me via email!
        </p>
@@ -53,14 +54,14 @@
       <h2>Projects</h2>
       <div class="project-list">
         <div class="project">
-          <h3>Circuit-to-Plugin Pedal Modeler</h3>
-          <p>WIP: Building a plugin that takes a circuit diagram of an analog guitar pedal, converts it into a netlist, and resolves it using Wave Digital Filters or nodal analysis — then dynamically generates the plugin's audio engine and UI straight from that circuit. Still in progress!</p>
+          <h3>Pedal2Plugin — Run-Time Wave Digital Filter Pedal Modeler</h3>
+          <p>A JUCE VST3/standalone plugin that loads a SPICE-style guitar pedal netlist and constructs and runs the full wave digital filter model entirely at run time — no code generation, no compiler. Hot-swap circuits while playing, up to 16 smoothed knobs, 4× oversampling, and eight built-in circuits. Validated against ngspice on identical netlists across 36 tests (9 circuits × 4 signals), with errors from −48 to −123 dB; a full TS808 runs ~11× faster than real time per channel.</p>
           <div class="tag-row">
             <span class="tag">wave digital filters</span>
-            <span class="tag">nodal analysis</span>
+            <span class="tag">SPICE / MNA</span>
             <span class="tag">JUCE</span>
             <span class="tag">C++</span>
-            <span class="tag">work in progress</span>
+            <span class="tag">real-time DSP</span>
           </div>
         </div>
         <div class="project">
@@ -111,7 +112,7 @@
 
     <section id="contact">
       <h2>Contact</h2>
-      <p>You can reach me via email at <a href="mailto:estschmitt05@gmail.com">estschmitt05@gmail.com</a> or find me on <a href="https://github.com/dapinaple">GitHub</a>.</p>
+      <p>You can reach me via email at <a href="mailto:estschmitt05@gmail.com">estschmitt05@gmail.com</a>, find me on <a href="https://github.com/dapinaple">GitHub</a>, or grab my <a href="Esteban_Schmitt_Resume.pdf">resume (PDF)</a>.</p>
       <div class="contact-links">
         <a class="contact-link" href="mailto:estschmitt05@gmail.com">
           <svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/><path d="M3 6l9 7 9-7"/></svg>
